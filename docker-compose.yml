@@ -1,5 +1,7 @@
 services:
   postgres:
+    # Matches production (PostgreSQL 18.7). Renovate leaves this image alone
+    # (see renovate.json); bump it by hand when production is upgraded.
     image: postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
     container_name: heizsaison-postgres
     environment:

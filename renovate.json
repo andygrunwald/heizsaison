@@ -4,6 +4,14 @@
     "config:best-practices"
   ],
   "minimumReleaseAge": "14 days",
+  "packageRules": [
+    {
+      "description": "Keep PostgreSQL at the version production runs (18.7); bump it by hand together with production",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["postgres"],
+      "enabled": false
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",

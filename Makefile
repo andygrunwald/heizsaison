@@ -23,11 +23,11 @@ test-ci: ## Runs all unit tests and writes a coverage profile
 
 .PHONY: build-oil
 build-oil: ## Compiles the oil scraper
-	go build -race -ldflags "-X main.version=`git rev-parse --abbrev-ref HEAD`" -o heizsaison-oil ./cmd/heizsaison-oil
+	go build -race -ldflags "-X main.Version=`git rev-parse --abbrev-ref HEAD`" -o heizsaison-oil ./cmd/heizsaison-oil
 
 .PHONY: build-weather
 build-weather: ## Compiles the weather scraper
-	go build -race -ldflags "-X main.version=`git rev-parse --abbrev-ref HEAD`" -o heizsaison-weather ./cmd/heizsaison-weather
+	go build -race -ldflags "-X main.Version=`git rev-parse --abbrev-ref HEAD`" -o heizsaison-weather ./cmd/heizsaison-weather
 
 .PHONY: build-all
 build-all: build-oil build-weather ## Compiles both scrapers

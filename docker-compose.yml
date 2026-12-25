@@ -23,13 +23,7 @@ services:
       - heizsaison
 
   oil:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      args:
-        VERSION: dev
-        COMMIT: local
-        BUILD_DATE: ${BUILD_DATE:-unknown}
+    image: ghcr.io/andygrunwald/heizsaison-oil:latest
     container_name: heizsaison-oil
     depends_on:
       postgres:
@@ -48,13 +42,7 @@ services:
     restart: unless-stopped
 
   weather:
-    build:
-      context: .
-      dockerfile: Dockerfile.weather
-      args:
-        VERSION: dev
-        COMMIT: local
-        BUILD_DATE: ${BUILD_DATE:-unknown}
+    image: ghcr.io/andygrunwald/heizsaison-weather:latest
     container_name: heizsaison-weather
     depends_on:
       postgres:

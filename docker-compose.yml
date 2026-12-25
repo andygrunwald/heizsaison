@@ -23,7 +23,7 @@ services:
       - heizsaison
 
   oil:
-    image: ghcr.io/andygrunwald/heizsaison-oil:latest
+    image: ghcr.io/andygrunwald/heizsaison-oil:latest@sha256:a01e8d44491c71ae19c25f7fae97e937fd504ff5ab7dedfb5f86ba19d499773f
     container_name: heizsaison-oil
     depends_on:
       postgres:
@@ -42,7 +42,7 @@ services:
     restart: unless-stopped
 
   weather:
-    image: ghcr.io/andygrunwald/heizsaison-weather:latest
+    image: ghcr.io/andygrunwald/heizsaison-weather:latest@sha256:97c86cb0e22a5fd112d2f949429e489a730a76a758cf2f91ddfd026a62968162
     container_name: heizsaison-weather
     depends_on:
       postgres:

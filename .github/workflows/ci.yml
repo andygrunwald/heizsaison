@@ -9,57 +9,69 @@ on:
 
 jobs:
   fmt:
-    name: Format
+    name: Format${{ matrix.go == 'oldstable' && ' (oldstable)' || '' }}
     runs-on: ubuntu-26.04
+    strategy:
+      matrix:
+        go: [stable, oldstable]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
-          go-version: stable
+          go-version: ${{ matrix.go }}
 
       - name: Check formatting
         run: make fmt-check
 
   vet:
-    name: Vet
+    name: Vet${{ matrix.go == 'oldstable' && ' (oldstable)' || '' }}
     runs-on: ubuntu-26.04
+    strategy:
+      matrix:
+        go: [stable, oldstable]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
-          go-version: stable
+          go-version: ${{ matrix.go }}
 
       - name: Run go vet
         run: make vet
 
   build:
-    name: Build
+    name: Build${{ matrix.go == 'oldstable' && ' (oldstable)' || '' }}
     runs-on: ubuntu-26.04
+    strategy:
+      matrix:
+        go: [stable, oldstable]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
-          go-version: stable
+          go-version: ${{ matrix.go }}
 
       - name: Build
         run: make build-all
 
   test:
-    name: Test
+    name: Test${{ matrix.go == 'oldstable' && ' (oldstable)' || '' }}
     runs-on: ubuntu-26.04
+    strategy:
+      matrix:
+        go: [stable, oldstable]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
-          go-version: stable
+          go-version: ${{ matrix.go }}
 
       - name: Run tests
         run: make test-ci

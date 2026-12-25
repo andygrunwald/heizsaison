@@ -108,3 +108,7 @@ Every flag and environment variable is documented in [docs/CONFIGURATION.md](doc
 | [WEATHER_EXAMPLE_QUERIES.md](docs/WEATHER_EXAMPLE_QUERIES.md) | SQL recipes for temperature, precipitation and heating degree days |
 | [DEBUG_LOGGING.md](docs/DEBUG_LOGGING.md) | Turning on debug output and filtering it |
 | [DEVELOPMENT.md](docs/DEVELOPMENT.md) | Building, testing and releasing |
+
+## License
+
+Released under the [MIT License](LICENSE).

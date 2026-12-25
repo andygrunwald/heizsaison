@@ -57,8 +57,8 @@ docker run -d \
 ### Building from Source
 
 ```bash
-go install github.com/andygrunwald/heizsaison/cmd/heizsaison-oil@latest
-go install github.com/andygrunwald/heizsaison/cmd/heizsaison-weather@latest
+go install github.com/andygrunwald/heizsaison/cmd/heizsaison-oil@main
+go install github.com/andygrunwald/heizsaison/cmd/heizsaison-weather@main
 ```
 
 ## Usage

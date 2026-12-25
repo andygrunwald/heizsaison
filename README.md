@@ -21,7 +21,7 @@ Two Go services that collect daily data and write it into one PostgreSQL databas
 - **Historical backfilling**: import past data from every provider that offers it
 - **Duplicate prevention**: records that already exist are skipped, so re-runs are free
 - **Observability**: Prometheus `/metrics`, a JSON `/status` endpoint and structured logging
-- **Docker ready**: multi-stage builds, published images and a Compose setup for the whole stack
+- **Docker ready**: published images for amd64 and arm64, and a Compose setup for the whole stack
 
 ## Quick Start
 

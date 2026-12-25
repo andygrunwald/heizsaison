@@ -65,8 +65,8 @@ go run ./cmd/heizsaison-weather run \
 ## Docker Development
 
 ```bash
-# Build and run postgres and both scrapers
-docker-compose up --build
+# Run postgres and both scrapers from the published images
+docker-compose up
 
 # Follow the logs of one service
 docker-compose logs -f oil
@@ -75,6 +75,8 @@ docker-compose logs -f weather
 # Open a database shell
 docker exec -it heizsaison-postgres psql -U heizsaison -d heizsaison
 ```
+
+Compose runs the latest release, not your working copy. To try local changes, use `go run` as shown in [Running Locally](#running-locally).
 
 Both application services already run at `LOG_LEVEL: debug` and `LOG_FORMAT: console`. For queries to run against the collected data, see [OIL_EXAMPLE_QUERIES.md](OIL_EXAMPLE_QUERIES.md) and [WEATHER_EXAMPLE_QUERIES.md](WEATHER_EXAMPLE_QUERIES.md).
 
